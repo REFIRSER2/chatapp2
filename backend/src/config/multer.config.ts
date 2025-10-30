@@ -1,9 +1,9 @@
-import { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { v4 as uuidv4 } from 'uuid';
+import type { Options } from 'multer';
 
-export const multerConfig: MulterOptions = {
+export const multerConfig: Options = {
   storage: diskStorage({
     destination: (req, file, cb) => {
       let uploadPath = './uploads/';
