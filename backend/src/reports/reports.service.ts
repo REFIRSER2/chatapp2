@@ -76,7 +76,7 @@ export class ReportsService {
     const report = await this.findOne(id);
 
     report.status = reviewReportDto.status;
-    report.reviewNotes = reviewReportDto.reviewNotes;
+    report.reviewNotes = reviewReportDto.reviewNotes || '';
     report.reviewedBy = reviewerId;
     report.reviewedAt = new Date();
 

@@ -8,7 +8,7 @@ config();
 export const AppDataSource = new DataSource({
   type: 'postgres',
   host: process.env.POSTGRES_HOST || 'localhost',
-  port: parseInt(process.env.POSTGRES_PORT) || 5432,
+  port: parseInt(process.env.POSTGRES_PORT || '5432'),
   username: process.env.POSTGRES_USER || 'chatapp_user',
   password: process.env.POSTGRES_PASSWORD || 'your_postgres_password',
   database: process.env.POSTGRES_DB || 'chatapp_db',

@@ -85,7 +85,7 @@ export class MessagesService {
     }
   }
 
-  async markAsRead(id: string, userId: number): Promise<Message> {
+  async markAsRead(id: string, userId: number): Promise<Message | null> {
     const message = await this.findOne(id);
 
     if (!message.readBy.includes(userId)) {
@@ -98,7 +98,7 @@ export class MessagesService {
     return message;
   }
 
-  async addReaction(id: string, reaction: string): Promise<Message> {
+  async addReaction(id: string, reaction: string): Promise<Message | null> {
     const message = await this.findOne(id);
 
     if (!message.reactions.includes(reaction)) {
@@ -111,7 +111,7 @@ export class MessagesService {
     return message;
   }
 
-  async removeReaction(id: string, reaction: string): Promise<Message> {
+  async removeReaction(id: string, reaction: string): Promise<Message | null> {
     const message = await this.findOne(id);
 
     message.reactions = message.reactions.filter((r) => r !== reaction);

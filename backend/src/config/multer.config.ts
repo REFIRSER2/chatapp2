@@ -24,7 +24,7 @@ export const multerConfig: Options = {
     },
   }),
   limits: {
-    fileSize: parseInt(process.env.MAX_FILE_SIZE) || 10485760, // 10MB default
+    fileSize: parseInt(process.env.MAX_FILE_SIZE || '10485760'), // 10MB default
   },
   fileFilter: (req, file, cb) => {
     const allowedMimes = [
@@ -40,7 +40,7 @@ export const multerConfig: Options = {
     if (allowedMimes.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Invalid file type'), false);
+      cb(new Error('Invalid file type') as any, false);
     }
   },
 };
