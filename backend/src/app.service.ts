@@ -1,0 +1,26 @@
+import { Injectable } from '@nestjs/common';
+
+@Injectable()
+export class AppService {
+  getStatus() {
+    return {
+      status: 'success',
+      message: 'ChatApp API is running',
+      version: '1.0.0',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  healthCheck() {
+    return {
+      status: 'ok',
+      uptime: process.uptime(),
+      timestamp: new Date().toISOString(),
+      services: {
+        api: 'healthy',
+        database: 'checking',
+        cache: 'checking',
+      },
+    };
+  }
+}

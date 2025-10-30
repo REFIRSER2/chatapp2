@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chatapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chatapp_user
+      POSTGRES_PASSWORD: your_postgres_password
+      POSTGRES_DB: chatapp_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - chatapp-network
+
+  mongodb:
+    image: mongo:7
+    container_name: chatapp-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: chatapp_mongo_user
+      MONGO_INITDB_ROOT_PASSWORD: your_mongodb_password
+      MONGO_INITDB_DATABASE: chatapp_messages
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - chatapp-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: chatapp-redis
+    restart: unless-stopped
+    command: redis-server --requirepass your_redis_password
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    networks:
+      - chatapp-network
+
+  # Optional: Redis Commander for Redis GUI
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: chatapp-redis-commander
+    restart: unless-stopped
+    environment:
+      - REDIS_HOSTS=local:chatapp-redis:6379:0:your_redis_password
+    ports:
+      - '8081:8081'
+    depends_on:
+      - redis
+    networks:
+      - chatapp-network
+
+  # Optional: MongoDB Express for MongoDB GUI
+  mongo-express:
+    image: mongo-express:latest
+    container_name: chatapp-mongo-express
+    restart: unless-stopped
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: chatapp_mongo_user
+      ME_CONFIG_MONGODB_ADMINPASSWORD: your_mongodb_password
+      ME_CONFIG_MONGODB_URL: mongodb://chatapp_mongo_user:your_mongodb_password@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    ports:
+      - '8082:8081'
+    depends_on:
+      - mongodb
+    networks:
+      - chatapp-network
+
+  # Optional: pgAdmin for PostgreSQL GUI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: chatapp-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@chatapp.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - '8080:80'
+    depends_on:
+      - postgres
+    networks:
+      - chatapp-network
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  mongodb_data:
+  redis_data:
+  pgadmin_data:
+
+networks:
+  chatapp-network:
+    driver: bridge
